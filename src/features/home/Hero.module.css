@@ -1,0 +1,137 @@
+.hero {
+  position: relative;
+}
+
+/* ---------- Opening viewport ---------- */
+
+.intro {
+  /* How much of the photograph shows at the fold (measured on the reference). */
+  --peek: calc(2.875rem + 31.7vw);
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100svh - var(--peek));
+  padding-bottom: clamp(1rem, 0.75rem + 0.6vw, 1.4rem);
+}
+
+.introGrid {
+  align-items: end;
+}
+
+.lede {
+  display: none;
+}
+
+.headlineFrame {
+  --fit: 27.6;
+  grid-column: 1 / -1;
+  position: relative;
+  container-type: inline-size;
+}
+
+.headline {
+  /*
+   * Fitted so the ink spans the content width at every viewport.
+   * Archivo 500 at -0.055em: "Built true." ink = 3.613em wide, left bearing
+   * 0.078em, cap height 0.688em, ascender 0.735em. 100 / 3.613 ≈ 27.6.
+   * line-height 0.8 puts the baseline 0.734em below the box top.
+   */
+  margin-left: -0.078em;
+  font-size: calc(var(--fit) * 1cqi);
+  font-weight: var(--weight-display);
+  line-height: 0.8;
+  letter-spacing: var(--tracking-display);
+  white-space: nowrap;
+}
+
+.stop {
+  color: var(--color-accent);
+}
+
+/* Drafting lines at cap height and baseline, overshooting into the margins
+   the way the construction lines in the TGS mark overshoot its letters. */
+.rule {
+  position: absolute;
+  left: calc(var(--gutter) * -1);
+  right: calc(var(--gutter) * -1);
+  height: 1px;
+  background: var(--color-line);
+  pointer-events: none;
+}
+
+.ruleCap {
+  /* baseline (0.734em) − cap height (0.688em) */
+  top: calc(0.046 * var(--fit) * 1cqi);
+}
+
+.ruleBase {
+  top: calc(0.734 * var(--fit) * 1cqi);
+}
+
+.meta {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(0.75rem, 0.5rem + 0.6vw, 1.1rem);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Photograph ---------- */
+
+.media {
+  position: relative;
+  z-index: 1;
+  height: 100svh;
+  clip-path: inset(0 calc(var(--gutter) * (1 - var(--reveal, 0))));
+}
+
+.mediaInner {
+  position: absolute;
+  inset: 0;
+  background: var(--color-surface);
+}
+
+.mediaInner picture {
+  display: block;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+@media (min-width: 1024px) {
+  .intro {
+    --peek: 3rem;
+  }
+
+  .lede {
+    display: block;
+    grid-column: 8 / -1;
+    justify-self: end;
+    max-width: 24em;
+    margin-bottom: clamp(1.25rem, 0.5rem + 1.2vw, 2rem);
+    font-size: var(--fs-small);
+    line-height: var(--lh-small);
+  }
+}
+
+/* Reduced motion: no drift, media stays inset at one gutter. */
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    transform: none !important;
+  }
+
+  .media {
+    --reveal: 0 !important;
+  }
+}

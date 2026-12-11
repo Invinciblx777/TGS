@@ -1,0 +1,24 @@
+.logo {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}
+
+/* Solid surface matching the PNG's own background, for use over photography. */
+.tile {
+  padding: 4px;
+  box-sizing: content-box;
+}
+
+.tile.light {
+  background: var(--color-paper);
+}
+
+.tile.dark {
+  background: var(--color-ink);
+}

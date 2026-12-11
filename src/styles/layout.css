@@ -1,0 +1,25 @@
+/*
+ * Spacing and grid.
+ * Reference grid: 12 columns, outer margin = column gap = gutter.
+ * Gutter measured at 14px (390px), 25px (768px), 44px (1425px).
+ */
+:root {
+  --gutter: clamp(0.875rem, 0.17rem + 2.9vw, 4rem);
+  --section-space: clamp(5rem, 2.5rem + 10vw, 12rem);
+  --header-top: clamp(1rem, 0.5rem + 1.2vw, 1.75rem);
+  /* Top of an inner page's h1: 127px at 390, 192px at 1425 (reference). */
+  --page-top: clamp(7.25rem, 5.75rem + 6.3vw, 12rem);
+  --bp-desktop: 1024px; /* documentation only: media queries use the literal */
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  padding-inline: var(--gutter);
+}
+
+/* Bottom spacing for pages that end on an intro block (e.g. not found). */
+.page-end {
+  padding-bottom: var(--section-space);
+}

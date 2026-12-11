@@ -1,0 +1,412 @@
+/* ---------- Shared ---------- */
+
+.nav {
+  position: fixed;
+  top: var(--header-top);
+  z-index: 60;
+}
+
+.box {
+  color: var(--color-ink);
+  transition:
+    background-color var(--dur-surface) var(--ease-out-expo),
+    color var(--dur-surface) var(--ease-out-expo);
+}
+
+.nav[data-open] .box {
+  --focus-ring: var(--color-accent);
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+}
+
+.lines {
+  position: relative;
+  display: block;
+  width: var(--lines-width);
+  height: var(--lines-gap);
+}
+
+.lines > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.lines > span:first-child {
+  top: 0;
+}
+
+.lines > span:last-child {
+  bottom: 0;
+}
+
+.nav[data-open] .lines > span:first-child {
+  transform: translateY(calc(var(--lines-gap) / 2 - 0.5px)) rotate(var(--x-angle));
+}
+
+.nav[data-open] .lines > span:last-child {
+  transform: translateY(calc(var(--lines-gap) / -2 + 0.5px)) rotate(calc(var(--x-angle) * -1));
+}
+
+.panelSlot {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s var(--ease-standard),
+    visibility 0s linear 0.4s;
+}
+
+.nav[data-open] .panelSlot {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-standard),
+    visibility 0s;
+}
+
+.panel {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.list {
+  padding-top: 0.5rem;
+}
+
+.row {
+  position: relative;
+}
+
+.rowHead {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.rowHead .link {
+  flex: 1;
+}
+
+/* Group toggle (phones and tablets): a plus that folds into a minus. */
+.expander {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+}
+
+.expanderIcon,
+.expanderIcon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1px;
+  margin-left: -0.5rem;
+  background: currentColor;
+}
+
+.expanderIcon::after {
+  content: "";
+  top: 0;
+  left: 0;
+  margin: 0;
+  transform: rotate(90deg);
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.expander[aria-expanded="true"] .expanderIcon::after {
+  transform: rotate(0deg);
+}
+
+.expander:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Second-level links. Collapsed groups are hidden, so they leave the tab order. */
+.childrenSlot {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.4s var(--ease-standard),
+    visibility 0s linear 0.4s;
+}
+
+.childrenSlot[data-expanded] {
+  grid-template-rows: 1fr;
+  visibility: inherit;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-standard),
+    visibility 0s;
+}
+
+.children {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.childLink {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-left: 1.4rem;
+  font-size: var(--fs-small);
+  color: color-mix(in srgb, currentColor 78%, transparent);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.childLink:hover,
+.childLink[aria-current] {
+  color: inherit;
+}
+
+.childLink[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--color-accent);
+}
+
+.childLink:focus-visible {
+  outline-offset: -2px;
+}
+
+.children li:last-child {
+  margin-bottom: 0.75rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 4.625rem;
+  font-size: var(--fs-body);
+  line-height: 1;
+  transition: opacity var(--dur-fast) var(--ease-standard);
+}
+
+.list:hover .link:not(:hover) {
+  opacity: 0.55;
+}
+
+.link:focus-visible {
+  outline-offset: -2px;
+}
+
+.current {
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.9em;
+  border-radius: 1px;
+  background: var(--color-accent);
+  flex: none;
+}
+
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-rule-on-ink);
+  transform-origin: left center;
+}
+
+.row:last-child .rule {
+  display: none;
+}
+
+.panelFooter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.contact {
+  display: grid;
+  gap: 0.75rem;
+  font-size: var(--fs-small);
+}
+
+.logoLight,
+.logoDark {
+  display: block;
+}
+
+.logoDark,
+.nav[data-open] .logoLight {
+  display: none;
+}
+
+.nav[data-open] .logoDark {
+  display: block;
+}
+
+/* ---------- Compact bar: phones and tablets ---------- */
+
+@media (max-width: 1023.98px) {
+  .nav {
+    left: var(--gutter);
+    right: var(--gutter);
+  }
+
+  .box {
+    --lines-width: 2.25rem;
+    --lines-gap: 0.5rem;
+    --x-angle: 14deg;
+  }
+
+  .nav[data-open] .box {
+    padding: 0.5rem;
+    margin: -0.5rem;
+  }
+
+  .bar {
+    justify-content: space-between;
+  }
+
+  .toggle {
+    width: 3.5rem;
+    height: 3rem;
+    justify-content: center;
+    background: var(--color-paper);
+    transition: background-color var(--dur-surface) var(--ease-out-expo);
+  }
+
+  .nav[data-open] .toggle {
+    background: transparent;
+  }
+
+  .toggleLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .panel {
+    max-height: calc(100svh - 7rem - var(--test-notice-space, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .list,
+  .panelFooter {
+    padding-inline: 0.75rem;
+  }
+
+  .panelFooter {
+    padding-block: 1.5rem 1rem;
+  }
+}
+
+/* ---------- Desktop pill ---------- */
+
+@media (min-width: 1024px) {
+  .nav {
+    left: 50%;
+    translate: -50% 0;
+    width: clamp(20rem, 29.5vw, 28rem);
+    transition: width var(--dur-width) var(--ease-out-expo);
+  }
+
+  .nav[data-scrolled]:not([data-open]) {
+    width: clamp(17rem, 22.5vw, 22rem);
+  }
+
+  /* With grouped sections, the open panel widens to show each group's links beside it. */
+  .nav[data-open][data-grouped] {
+    width: clamp(38rem, 50vw, 46rem);
+  }
+
+  .panel {
+    max-height: calc(100svh - 7rem - var(--test-notice-space, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .row[data-group] {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+
+  .expander {
+    display: none;
+  }
+
+  /* Desktop: groups are always open. */
+  .childrenSlot {
+    grid-template-rows: 1fr;
+    visibility: inherit;
+    transition: none;
+  }
+
+  .children {
+    columns: 2;
+    column-gap: 1.5rem;
+    padding-block: 1.35rem 1rem;
+  }
+
+  .children li {
+    break-inside: avoid;
+  }
+
+  .children li:last-child {
+    margin-bottom: 0;
+  }
+
+  .childLink {
+    min-height: 2rem;
+    padding-left: 0;
+    line-height: 1.3;
+  }
+
+  .box {
+    --lines-width: 3.75rem;
+    --lines-gap: 0.5625rem;
+    --x-angle: 9deg;
+    background-color: var(--color-surface);
+    border-radius: 2px;
+  }
+
+  .compactLogo {
+    display: none;
+  }
+
+  .toggle {
+    width: 100%;
+    height: 4rem;
+    padding-inline: 1.8rem;
+  }
+
+  .list,
+  .panelFooter {
+    padding-inline: 1.8rem;
+  }
+
+  .panelFooter {
+    padding-block: 1.75rem 1.8rem;
+  }
+}

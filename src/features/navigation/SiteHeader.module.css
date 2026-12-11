@@ -1,0 +1,47 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.header > * {
+  pointer-events: auto;
+}
+
+.desktopLogo,
+.desktopAction {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopLogo {
+    display: block;
+    position: absolute;
+    top: calc(var(--header-top) - 0.875rem);
+    left: var(--gutter);
+  }
+
+  .desktopAction {
+    display: inline-flex;
+    position: absolute;
+    top: calc(var(--header-top) + 0.625rem);
+    right: var(--gutter);
+  }
+}
+
+/* Load-in: header follows the loader (only when the homepage loader is present). */
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-intro-loader]) .desktopLogo,
+  :root:has([data-intro-loader]) .desktopAction,
+  :root:has([data-intro-loader]) .header nav {
+    animation: header-in 0.9s var(--ease-out-expo) 1.25s both; /* keep in step with intro.copy in motion.ts */
+  }
+}
+
+@keyframes header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}

@@ -1,0 +1,55 @@
+.intro {
+  row-gap: 1.25rem;
+}
+
+.title,
+.label,
+.body {
+  grid-column: 1 / -1;
+}
+
+.title {
+  /* Fine drafting rule aligned to the heading's left edge. */
+  position: relative;
+  padding-top: 1.5rem;
+}
+
+.title::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(100%, 8rem);
+  height: 1px;
+  background: var(--rule);
+}
+
+.body {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  max-width: 40rem;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    grid-column: 1 / span 8;
+  }
+
+  .label {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+    margin-top: 2.6rem;
+  }
+
+  .body {
+    grid-column: 6 / span 6;
+    grid-row: 2;
+    max-width: none;
+    margin-top: 2.5rem;
+  }
+}
+
+.title h2 {
+  scroll-margin-top: 7rem;
+}

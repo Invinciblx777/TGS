@@ -1,0 +1,78 @@
+.item {
+  display: block;
+}
+
+.mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.04em;
+}
+
+.draw {
+  transform-origin: left center;
+}
+
+/* Same movements and easings as the former Motion version (see motion.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    animation-duration: var(--intro-duration);
+    animation-delay: var(--intro-delay);
+    animation-timing-function: var(--ease-out-expo);
+    animation-fill-mode: both;
+  }
+
+  .rise {
+    animation-name: intro-rise;
+  }
+
+  .fade {
+    animation-name: intro-fade;
+  }
+
+  .draw {
+    animation-name: intro-draw;
+  }
+
+  .wipeUp {
+    animation-name: intro-wipe-up;
+    animation-timing-function: var(--ease-in-out);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-wipe-up {
+  from {
+    clip-path: inset(100% 0% 0% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}

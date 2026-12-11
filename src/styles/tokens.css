@@ -1,0 +1,42 @@
+/*
+ * TGS brand tokens.
+ * Raw values come from the supplied logo; everything else is a semantic alias.
+ * Contrast notes:
+ *   ink on paper 18.9:1 · ink on accent 7.4:1 · accent on ink 7.4:1
+ *   line on paper 2.9:1 and line on ink 6.5:1 — line is for rules and
+ *   decorative drafting marks only, never body text on paper.
+ *   control edge on paper 4.9:1 (form field borders need at least 3:1).
+ *   error on paper 6.5:1. The only colour outside the logo, used solely for
+ *   validation messages, and always paired with text and a heavier edge.
+ */
+:root {
+  --color-ink: #111111;
+  --color-paper: #ffffff;
+  --color-accent: #ff7f00;
+  --color-line: #989898;
+
+  /* Derived neutrals */
+  --color-surface: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+  --color-ink-soft: color-mix(in srgb, var(--color-ink) 74%, var(--color-paper));
+  --color-rule-on-ink: color-mix(in srgb, var(--color-line) 38%, var(--color-ink));
+  --color-control-edge: color-mix(in srgb, var(--color-ink) 60%, var(--color-paper));
+  --color-error: #b3261e;
+
+  /* Semantic roles */
+  --bg: var(--color-paper);
+  --text: var(--color-ink);
+  --rule: var(--color-line);
+  --action-bg: var(--color-accent);
+  --action-text: var(--color-ink);
+  --focus-ring: var(--color-ink);
+}
+
+/* Inverse surfaces (menu panel, footer) */
+.surface-ink {
+  --bg: var(--color-ink);
+  --text: var(--color-paper);
+  --rule: var(--color-rule-on-ink);
+  --focus-ring: var(--color-accent);
+  background-color: var(--bg);
+  color: var(--text);
+}

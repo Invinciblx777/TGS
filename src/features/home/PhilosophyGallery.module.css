@@ -1,0 +1,146 @@
+.gallery {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+}
+
+/* Scroll track: 2.2 viewports, as measured on the reference. */
+.track {
+  height: 220svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.word,
+.label {
+  position: absolute;
+  z-index: 0;
+  margin: 0;
+}
+
+/*
+ * Positions measured on the reference: words centred at ~20% / 80% of the
+ * width, labels at ~13% / 86% of the height. The frame grows over them.
+ */
+.word {
+  top: 50%;
+  translate: -50% -50%;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--tracking-h2);
+  white-space: nowrap;
+}
+
+.left {
+  left: 20%;
+}
+
+.right {
+  left: 80%;
+}
+
+.label {
+  left: 50%;
+  translate: -50% 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.top {
+  top: 13%;
+}
+
+.bottom {
+  top: 86%;
+  translate: -50% -100%;
+}
+
+/* Narrow screens: words above and below the frame, labels set vertically beside it. */
+@media (max-width: 767.98px) {
+  .word {
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .left {
+    top: 9%;
+  }
+
+  .right {
+    top: 87%;
+    translate: -50% -100%;
+  }
+
+  .label {
+    top: 50%;
+    translate: -50% -50%;
+    writing-mode: vertical-rl;
+  }
+
+  .top {
+    left: 24%;
+    rotate: 180deg;
+  }
+
+  .bottom {
+    left: 76%;
+  }
+}
+
+/*
+ * Reduced motion: no pinning, no scaling; show the composition at rest.
+ * Done in CSS so it applies before hydration and overrides inline transforms.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: auto;
+  }
+
+  .stage {
+    position: relative;
+    height: auto;
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    padding: var(--section-space) var(--gutter) 0;
+  }
+
+  .word,
+  .label {
+    position: static;
+    translate: none;
+    rotate: none;
+    transform: none !important;
+    writing-mode: horizontal-tb;
+  }
+
+  .frame {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    transform: none !important;
+  }
+}

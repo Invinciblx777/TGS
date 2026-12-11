@@ -1,0 +1,70 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--section-space);
+  background: var(--bg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.projects {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.tabsRow {
+  margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+.tabs {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tab {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.1rem;
+  background: var(--color-surface);
+  font-size: var(--fs-small);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.tab:hover {
+  background: rgb(17 17 17 / 0.09);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.panel + .panel:not([hidden]) {
+  margin-top: var(--section-space);
+}
+
+/* Empty collection: one drawing sheet beside the note. */
+.emptyArt {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.sheet {
+  grid-column: 2 / span 10;
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    grid-column: 4 / span 6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sheet {
+    grid-column: 6 / span 4;
+  }
+}

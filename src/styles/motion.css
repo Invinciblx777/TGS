@@ -1,0 +1,52 @@
+/*
+ * Motion tokens. Easings measured from the reference's computed transitions:
+ *   menu surface   background/clip 1s  cubic-bezier(0.19, 1, 0.22, 1)
+ *   menu width     max-width 1.4s      cubic-bezier(0.19, 1, 0.22, 1)
+ *   menu rows      grid rows 0.5s      cubic-bezier(0.4, 0, 0.2, 1)
+ * JS-driven sequences read the same values from src/styles/motion.ts.
+ */
+:root {
+  --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+
+  --dur-fast: 0.2s;
+  --dur-base: 0.5s;
+  --dur-surface: 1s;
+  --dur-width: 1.4s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * Reduced motion: present the final composition immediately.
+ * [data-intro] marks elements animated in on load (homepage intro).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-intro] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  [data-intro-loader] {
+    display: none !important;
+  }
+
+  /* Separate rule: an unsupported pseudo-element would void the list above. */
+  ::details-content {
+    transition-duration: 0.01ms !important;
+  }
+}

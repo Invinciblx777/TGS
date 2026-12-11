@@ -1,0 +1,34 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  pointer-events: none;
+  animation: loader-out var(--out-duration) var(--ease-in-out) var(--out-delay) both;
+}
+
+.mark {
+  width: min(240px, 60vw);
+  animation: loader-mark var(--mark-duration) var(--ease-out-expo) var(--mark-delay) both;
+}
+
+@keyframes loader-out {
+  from {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 100% 0%);
+    visibility: hidden;
+  }
+}
+
+@keyframes loader-mark {
+  from {
+    clip-path: inset(0% 100% 0% 0%);
+  }
+  to {
+    clip-path: inset(0% 0% 0% 0%);
+  }
+}
