@@ -1,0 +1,151 @@
+/*
+ * Recognition list, after the reference's awards/collaborators list
+ * (1425px and 390px): small type (14.7px, 22px line), name on the left and
+ * descriptor right-aligned on the same line, 1px rules between rows, about
+ * 15px above and below each rule. TGS adds the source, related project and
+ * gallery under each row, and groups rows under a year heading.
+ */
+.year {
+  padding-top: clamp(3.5rem, 2rem + 5vw, 7rem);
+  row-gap: 1.5rem;
+}
+
+.yearTitle {
+  grid-column: 1 / -1;
+  font-variant-numeric: tabular-nums;
+}
+
+.yearTitle,
+.entry {
+  scroll-margin-top: 7rem;
+}
+
+.entries {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+}
+
+.entry {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 1rem 1.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.entry:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.title {
+  font: inherit;
+  font-size: var(--fs-body);
+  text-wrap: pretty;
+}
+
+.kind {
+  flex: none;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  text-align: right;
+}
+
+.source,
+.description {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  max-width: 40rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.35rem;
+  font-size: var(--fs-small);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.action:hover {
+  border-bottom-color: currentColor;
+}
+
+.actionLabel {
+  color: var(--color-ink-soft);
+}
+
+/* Certificate thumbnails: whole document visible, never cropped. */
+.gallery {
+  margin-top: 0.6rem;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: clamp(5.5rem, 4.5rem + 3vw, 8rem);
+  aspect-ratio: 1;
+  background: var(--color-surface);
+  cursor: zoom-in;
+}
+
+.thumb img {
+  object-fit: contain;
+  padding: 0.4rem;
+  transition: scale 1.2s var(--ease-out-expo);
+}
+
+.thumb:hover img {
+  scale: 1.04;
+}
+
+.ctaGap {
+  height: var(--section-space);
+}
+
+@media (min-width: 1024px) {
+  .yearTitle {
+    grid-column: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .entries {
+    grid-column: 5 / span 8;
+  }
+
+  .entry {
+    padding-block: 1.1rem 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumb img {
+    transition: none;
+  }
+
+  .thumb:hover img {
+    scale: none;
+  }
+}

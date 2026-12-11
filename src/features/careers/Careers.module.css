@@ -1,0 +1,661 @@
+/*
+ * Careers pages. Proportions follow the reference (1425px / 390px): lead
+ * photograph 1336×640 / 361×416; single photograph 646×656 at columns
+ * 6–11; three staggered photographs 416×815, each 80px lower; rule-separated
+ * list rows with the name left and the descriptor right; carousel with the
+ * counter and caption under the image.
+ */
+
+/* ---------- Opening block ---------- */
+.introActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.openCount {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.talent {
+  font-size: var(--fs-small);
+}
+
+.inlineLink {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.inlineLink:hover {
+  color: var(--color-ink-soft);
+}
+
+.index {
+  margin-top: 1.5rem;
+}
+
+.heroRow {
+  margin-top: clamp(3rem, 2rem + 4vw, 6.5rem);
+}
+
+.hero {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 361 / 416;
+  background: var(--color-surface);
+}
+
+.hero img,
+.single img,
+.portrait img {
+  object-fit: cover;
+}
+
+.section {
+  padding-top: var(--section-space);
+}
+
+.ctaGap {
+  height: var(--section-space);
+}
+
+/* ---------- Rule-separated rows: pathways, benefits, learning ---------- */
+.rows {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.rowItem {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--rule);
+}
+
+.rowItem:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.pathway,
+.benefit {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.5rem;
+  align-items: baseline;
+  padding-block: 1.25rem 1.5rem;
+}
+
+.benefit {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pathway {
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.pathway:hover {
+  background: var(--color-surface);
+}
+
+.rowNumber {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.pathway .rowText {
+  grid-column: 2;
+}
+
+.rowText {
+  display: grid;
+  gap: 0.75rem;
+  color: var(--color-ink-soft);
+  max-width: 36rem;
+}
+
+.pathwayAction {
+  color: var(--color-ink);
+  font-size: var(--fs-small);
+}
+
+.pathway:hover .pathwayAction {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.roleList {
+  display: grid;
+  border-top: 1px solid var(--rule);
+}
+
+.roleList li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--fs-small);
+}
+
+.imageRow,
+.videoRow {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.single {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 361 / 475;
+  background: var(--color-surface);
+}
+
+.video {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Culture photographs: lead + pair on phones, staggered three wider ---------- */
+.photos {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  row-gap: var(--gutter);
+}
+
+.photos > li {
+  grid-column: span 6;
+}
+
+.photos > li:first-child {
+  grid-column: 1 / -1;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 361 / 511;
+  object-fit: cover;
+}
+
+.photoCaption {
+  margin-top: 0.6rem;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Employee stories ---------- */
+.stories {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.story:not([hidden]) {
+  animation: story-in 0.6s var(--ease-out-expo);
+}
+
+@keyframes story-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.storyList {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.storyFigure {
+  row-gap: 1.25rem;
+}
+
+.quote {
+  grid-column: 1 / -1;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.quote p:first-child {
+  text-wrap: pretty;
+}
+
+.storyText {
+  color: var(--color-ink-soft);
+  max-width: 36rem;
+}
+
+.storyCaption {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: var(--fs-small);
+}
+
+.storyRole {
+  color: var(--color-ink-soft);
+  text-align: right;
+}
+
+.portrait {
+  position: relative;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  aspect-ratio: 361 / 370;
+  background: var(--color-surface);
+}
+
+.storyControls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem var(--gutter) 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.storyCounter {
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.storyButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.storyButton {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-ink);
+  font-size: var(--fs-small);
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.storyButton:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* ---------- Openings list ---------- */
+.openingsSection {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-space);
+  row-gap: 2rem;
+}
+
+.openingsList,
+.openingsNote,
+.empty {
+  grid-column: 1 / -1;
+}
+
+.openings {
+  border-top: 1px solid var(--rule);
+}
+
+.openings > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1rem;
+  row-gap: 0.4rem;
+  align-items: baseline;
+  padding-block: 1.25rem 1.4rem;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.opening:hover {
+  background: var(--color-surface);
+}
+
+.openingTitle {
+  grid-column: 1;
+}
+
+.openingArrow {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--fs-h3);
+  transition: translate var(--dur-base) var(--ease-out-expo);
+}
+
+.opening:hover .openingArrow {
+  translate: 0.25rem 0;
+}
+
+.openingFacts,
+.openingClose {
+  grid-column: 1;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.openingsNote {
+  font-size: var(--fs-small);
+}
+
+.empty {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+}
+
+.emptyOptions {
+  display: grid;
+  margin-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.emptyOptions > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.emptyOption {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1rem 1.15rem;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.emptyOption:hover {
+  background: var(--color-surface);
+}
+
+.emptyHint {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Role page ---------- */
+.role {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-space);
+  row-gap: 3rem;
+}
+
+.roleAside,
+.roleBody {
+  grid-column: 1 / -1;
+}
+
+.roleAside {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.facts {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-small);
+}
+
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  color: var(--color-ink-soft);
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.roleBody {
+  display: grid;
+  gap: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+
+.roleSection {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.roleHeading {
+  scroll-margin-top: 7rem;
+}
+
+.bullets {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--color-accent);
+}
+
+/* Intake status: the accent edge marks open; ink marks unavailable or closed. */
+.intake {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--color-ink);
+  background: var(--color-surface);
+  font-size: var(--fs-small);
+}
+
+.intake[data-status="open"] {
+  border-left-color: var(--color-accent);
+}
+
+.intake a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.intakeTitle {
+  font-size: var(--fs-body);
+}
+
+/* ---------- Apply page ---------- */
+.apply {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-space);
+  row-gap: 2.5rem;
+}
+
+.applyAside,
+.applyMain {
+  grid-column: 1 / -1;
+}
+
+.applyRole {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.applyFacts,
+.applyRoleLabel {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.applyMain {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.applyHeading {
+  scroll-margin-top: 7rem;
+}
+
+@media (min-width: 768px) {
+  .hero {
+    aspect-ratio: 1336 / 640;
+  }
+
+  .photos {
+    align-items: start;
+  }
+
+  .photos > li,
+  .photos > li:first-child {
+    grid-column: span 4;
+  }
+
+  .photos > li:nth-child(3n + 2) {
+    margin-top: 5rem;
+  }
+
+  .photos > li:nth-child(3n) {
+    margin-top: 10rem;
+  }
+
+  .photo {
+    aspect-ratio: 416 / 815;
+  }
+
+  .portrait {
+    aspect-ratio: 876 / 689;
+  }
+}
+
+@media (min-width: 1024px) {
+  .pathway,
+  .benefit {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: 1.6rem 1.8rem;
+  }
+
+  .rowNumber {
+    grid-column: 1;
+  }
+
+  .rowName {
+    grid-column: 2 / span 4;
+  }
+
+  .benefit .rowName {
+    grid-column: 1 / span 5;
+  }
+
+  .rowText,
+  .pathway .rowText {
+    grid-column: 6 / span 6;
+    max-width: none;
+  }
+
+  .single {
+    grid-column: 6 / span 6;
+    aspect-ratio: 646 / 656;
+  }
+
+  .video {
+    grid-column: 3 / span 8;
+  }
+
+  /* Story: quote in columns 1–5, portrait in 7–12, counter and caption beneath. */
+  .quote {
+    grid-column: 1 / span 5;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .storyCaption {
+    grid-column: 1 / span 5;
+    grid-row: 2;
+  }
+
+  .portrait {
+    grid-column: 7 / span 6;
+    grid-row: 1 / span 2;
+  }
+
+  .openingsList,
+  .openingsNote,
+  .empty {
+    grid-column: 1 / span 11;
+  }
+
+  .opening {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: baseline;
+  }
+
+  .openingTitle {
+    grid-column: 1 / span 6;
+  }
+
+  .openingFacts {
+    grid-column: 7 / span 3;
+    grid-row: 1;
+  }
+
+  .openingClose {
+    grid-column: 10 / span 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  .openingArrow {
+    grid-column: 12;
+    justify-self: end;
+  }
+
+  .empty {
+    grid-column: 6 / span 6;
+  }
+
+  .roleAside {
+    grid-column: 9 / span 4;
+    grid-row: 1;
+    position: sticky;
+    top: 7rem;
+  }
+
+  .roleBody {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+
+  .applyAside {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 7rem;
+    align-self: start;
+  }
+
+  .applyMain {
+    grid-column: 6 / span 6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story:not([hidden]) {
+    animation: none;
+  }
+
+  .opening:hover .openingArrow {
+    translate: none;
+  }
+}

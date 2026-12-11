@@ -1,0 +1,86 @@
+/* Additions to the shared form styles (src/components/form/Form.module.css). */
+.select {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 2.75rem 0.9rem 1rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--color-ink) 50%) calc(100% - 1.35rem) 50% / 0.4rem 0.4rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--color-ink) 50%) calc(100% - 1rem) 50% / 0.4rem 0.4rem no-repeat,
+    var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: max(1rem, var(--fs-body));
+  appearance: none;
+}
+
+.select:hover {
+  border-color: var(--color-ink);
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+  border-color: var(--color-ink);
+}
+
+[data-invalid] > .select {
+  border-color: var(--color-error);
+}
+
+/* File field: the native control, framed like the text fields. */
+.file {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px dashed var(--color-control-edge);
+  background: var(--color-paper);
+  font: inherit;
+  font-size: var(--fs-small);
+}
+
+.file::file-selector-button {
+  min-height: 2.75rem;
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-ink);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.file:hover::file-selector-button {
+  background: var(--color-surface);
+}
+
+.file:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+}
+
+[data-invalid] > .file {
+  border-color: var(--color-error);
+  border-style: solid;
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  font-size: var(--fs-small);
+}
+
+.privacy {
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.privacy a,
+.textLink {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
