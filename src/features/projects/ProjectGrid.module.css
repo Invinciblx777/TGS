@@ -1,0 +1,29 @@
+.grid {
+  row-gap: clamp(3rem, 2rem + 4vw, 4.5rem);
+  align-items: start;
+}
+
+.item {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    row-gap: calc(var(--gutter) * 1.5);
+  }
+
+  .item[data-position="left"] {
+    grid-column: 1 / span 6;
+  }
+
+  /* Staggered pair: the right project sits lower than the left. */
+  .item[data-position="right"] {
+    grid-column: 7 / span 6;
+    margin-top: clamp(4rem, 1rem + 9vw, 10rem);
+  }
+
+  /* More air before each new lead photograph. */
+  .item[data-position="lead"]:not(:first-child) {
+    margin-top: calc(var(--section-space) * 0.45);
+  }
+}

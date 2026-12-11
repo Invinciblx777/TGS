@@ -1,0 +1,48 @@
+.layout {
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) var(--section-space);
+}
+
+.body {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 2.75rem;
+  max-width: 40rem;
+}
+
+.body section {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.body h2 {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  scroll-margin-top: 7rem;
+}
+
+.body a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pending {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+  font-size: var(--fs-small);
+}
+
+.pendingTag {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .body {
+    grid-column: 6 / span 6;
+    max-width: none;
+  }
+}

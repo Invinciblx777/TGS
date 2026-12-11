@@ -1,0 +1,83 @@
+.link {
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Phones: one deliberate portrait crop for every card, set by image focus. */
+.media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--color-surface);
+}
+
+.media img {
+  object-fit: cover;
+  transition: scale 1.2s var(--ease-out-expo);
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 1rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.title {
+  font: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--dur-fast) var(--ease-standard);
+}
+
+.status,
+.note {
+  color: var(--color-ink-soft);
+}
+
+.note {
+  margin-top: -0.6rem;
+  font-size: var(--fs-small);
+}
+
+.card[data-linked] .link:hover .media img {
+  scale: 1.03;
+}
+
+.card[data-linked] .link:hover .title,
+.card[data-linked] .link:focus-visible .title {
+  text-decoration-color: currentColor;
+}
+
+@media (min-width: 768px) {
+  .card[data-variant="lead"] .media {
+    aspect-ratio: 16 / 10;
+  }
+
+  /* Reference pair: 643 × 846 at 1425px. */
+  .card[data-variant="pair"] .media {
+    aspect-ratio: 643 / 846;
+  }
+}
+
+/* Reference lead: 1336 × 740 at 1425px. */
+@media (min-width: 1024px) {
+  .card[data-variant="lead"] .media {
+    aspect-ratio: 1336 / 740;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media img {
+    transition: none;
+  }
+
+  .card[data-linked] .link:hover .media img {
+    scale: none;
+  }
+}

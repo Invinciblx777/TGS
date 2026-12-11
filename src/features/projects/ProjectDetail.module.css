@@ -1,0 +1,138 @@
+.head {
+  padding-top: var(--page-top);
+  padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  row-gap: 0;
+}
+
+.crumbs,
+.title,
+.status {
+  grid-column: 1 / -1;
+}
+
+.crumbs {
+  margin-bottom: 1.25rem;
+  font-size: var(--fs-small);
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.status {
+  margin-top: 0.75rem;
+  color: var(--color-ink-soft);
+}
+
+/* Lead photograph: full bleed; a deliberate portrait crop on phones. */
+.hero {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--color-surface);
+}
+
+.hero img {
+  object-fit: cover;
+}
+
+.overview {
+  padding-block: clamp(3rem, 2rem + 5vw, 7.5rem) var(--section-space);
+  row-gap: 0;
+}
+
+.statement,
+.rule,
+.facts,
+.story {
+  grid-column: 1 / -1;
+}
+
+.rule {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.statement p {
+  text-wrap: pretty;
+}
+
+.facts {
+  margin-top: 1.75rem;
+}
+
+.facts dl {
+  margin-top: 1.5rem;
+  font-size: var(--fs-small);
+}
+
+.facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  font-size: var(--fs-body);
+}
+
+.scopeTitle {
+  margin-top: 1rem;
+  font: inherit;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.scope {
+  border-top: 1px solid var(--rule);
+}
+
+.scope li {
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    aspect-ratio: 16 / 9;
+    max-height: 92svh;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .title {
+    grid-column: 1 / span 9;
+  }
+
+  .statement {
+    grid-column: 1 / span 8;
+  }
+
+  .rule {
+    margin-top: 3rem;
+  }
+
+  /* Reference: label + facts list in columns 1–4, body from column 7. */
+  .facts {
+    grid-column: 1 / span 4;
+    grid-row: 3;
+    margin-top: 2rem;
+  }
+
+  .story {
+    grid-column: 6 / span 6;
+    grid-row: 3;
+    margin-top: 1.8rem;
+  }
+}

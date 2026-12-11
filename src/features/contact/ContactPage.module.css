@@ -1,0 +1,128 @@
+.layout {
+  padding-top: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+  padding-bottom: var(--section-space);
+  row-gap: 3.5rem;
+  align-items: start;
+}
+
+.details,
+.enquire {
+  grid-column: 1 / -1;
+}
+
+.sectionLabel {
+  font: inherit;
+}
+
+.list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+  font-size: var(--fs-small);
+}
+
+.list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.term {
+  color: var(--color-ink-soft);
+}
+
+.list a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line);
+  text-underline-offset: 0.2em;
+}
+
+.list a:hover {
+  text-decoration-color: currentColor;
+}
+
+.list address {
+  display: grid;
+  font-style: normal;
+  text-align: right;
+}
+
+.map {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: var(--fs-small);
+}
+
+.mapFacade {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 1rem;
+  aspect-ratio: 4 / 3;
+  padding: 1.25rem;
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    var(--color-surface);
+  background-blend-mode: normal;
+}
+
+.mapFacade p {
+  max-width: 26rem;
+  padding: 0.75rem;
+  background: var(--color-paper);
+}
+
+.mapButton {
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.mapFrame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+}
+
+.mapLink {
+  justify-self: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.enquireTitle {
+  margin-bottom: 2rem;
+  scroll-margin-top: 6rem;
+}
+
+.unavailable {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-surface);
+}
+
+.unavailableTitle {
+  font-weight: 500;
+}
+
+.unavailable a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Reference: details in columns 1–4, form in columns 6–11. */
+@media (min-width: 1024px) {
+  .details {
+    grid-column: 1 / span 4;
+  }
+
+  .enquire {
+    grid-column: 6 / span 6;
+  }
+}

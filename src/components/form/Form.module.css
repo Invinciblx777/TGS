@@ -1,0 +1,170 @@
+.form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  font-size: var(--fs-small);
+}
+
+.optional,
+.hint {
+  color: var(--color-ink-soft);
+}
+
+.hint {
+  font-size: var(--fs-small);
+}
+
+/* Reference fields: 1px frame, generous height, label above. */
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-control-edge);
+  border-radius: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: max(1rem, var(--fs-body));
+  line-height: 1.4;
+  transition: border-color var(--dur-fast) var(--ease-standard);
+}
+
+.field textarea {
+  min-height: 10rem;
+  resize: vertical;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: var(--color-ink);
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 0;
+  border-color: var(--color-ink);
+}
+
+/* Errors: a heavy ink-red edge plus text, never colour alone. */
+.field[data-invalid] {
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-error);
+}
+
+.field[data-invalid] input,
+.field[data-invalid] textarea {
+  border-color: var(--color-error);
+}
+
+.error {
+  color: var(--color-error);
+  font-size: var(--fs-small);
+}
+
+.summary,
+.failure {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border: 2px solid var(--color-error);
+}
+
+.summary h3,
+.failure h3 {
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+.summary ul {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.summary a {
+  color: var(--color-error);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.success {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.reference {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.privacy {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.privacy a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Matches the primary ButtonLink: orange with ink text. */
+.submit {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--action-bg);
+  color: var(--action-text);
+  font-size: var(--fs-body);
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.submit:hover {
+  background: #ff9933;
+}
+
+.submit[aria-disabled] {
+  cursor: progress;
+  background: #ffb266;
+}
+
+.pending {
+  min-height: 1.5em;
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.summary:focus-visible,
+.failure:focus-visible,
+.success:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+}
