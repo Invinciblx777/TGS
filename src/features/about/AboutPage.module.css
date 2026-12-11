@@ -1,0 +1,280 @@
+/*
+ * Company story. Proportions from the reference About page (1425px / 390px):
+ * lead photograph 1336×640 / 361×416, inset one gutter; philosophy
+ * photographs 416×815 in three columns of four, each set 80px lower than
+ * the one before. Section heads use SectionIntro (h2 in columns 1–8, label
+ * in 1–4, body in 6–11).
+ */
+.index {
+  margin-top: 1.5rem;
+}
+
+.heroRow {
+  margin-top: clamp(3rem, 2rem + 4vw, 6.5rem);
+}
+
+.hero {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 361 / 416;
+  background: var(--color-surface);
+}
+
+.hero img {
+  object-fit: cover;
+}
+
+.section {
+  padding-top: var(--section-space);
+}
+
+/* Mission and vision: two statements side by side on wide screens. */
+.statements {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  row-gap: 2.5rem;
+}
+
+.statementMission,
+.statementVision {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.statementLabel {
+  font: inherit;
+}
+
+.statementMission p,
+.statementVision p {
+  text-wrap: pretty;
+}
+
+/* Philosophy photographs: lead plus pair on phones, staggered three on wider screens. */
+.triptych {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+  row-gap: var(--gutter);
+}
+
+.triptych > li {
+  grid-column: span 6;
+}
+
+.triptych > li:first-child {
+  grid-column: 1 / -1;
+}
+
+.triptychImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 361 / 511;
+  object-fit: cover;
+}
+
+/* Values: number, name and description on one rule-separated row. */
+.values {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.value {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  row-gap: 0.5rem;
+  align-items: baseline;
+  padding-block: 1.25rem 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.value:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.valueNumber {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.valueText {
+  grid-column: 2;
+  color: var(--color-ink-soft);
+  max-width: 36rem;
+}
+
+/* History: year beside the milestone at every width (reference awards list). */
+.timeline {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.milestone {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 1.1rem 1.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.milestone:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+.year {
+  font-variant-numeric: tabular-nums;
+}
+
+.milestoneText {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.milestoneTitle {
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+.milestoneText p {
+  color: var(--color-ink-soft);
+}
+
+/* Community: text left, photograph at the reference's single-image size (646×656, cols 6–11). */
+.initiatives {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 6rem);
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.initiative {
+  row-gap: 1.5rem;
+}
+
+.initiativeText {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.partner {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+.outbound {
+  border-bottom: 1px solid currentColor;
+}
+
+.initiativeImage {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 361 / 475;
+  background: var(--color-surface);
+}
+
+.initiativeImage img {
+  object-fit: cover;
+}
+
+.communityVideo {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.videoFrame {
+  grid-column: 1 / -1;
+}
+
+.ctaGap {
+  height: var(--section-space);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    aspect-ratio: 1336 / 640;
+  }
+
+  .triptych {
+    align-items: start;
+  }
+
+  .triptych > li,
+  .triptych > li:first-child {
+    grid-column: span 4;
+  }
+
+  .triptych > li:nth-child(2) {
+    margin-top: 5rem;
+  }
+
+  .triptych > li:nth-child(3) {
+    margin-top: 10rem;
+  }
+
+  .triptychImage {
+    aspect-ratio: 416 / 815;
+  }
+}
+
+@media (min-width: 1024px) {
+  .statementMission {
+    grid-column: 1 / span 5;
+  }
+
+  .statementVision {
+    grid-column: 7 / span 6;
+  }
+
+  .value {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: 1.6rem 1.8rem;
+  }
+
+  .valueNumber {
+    grid-column: 1;
+  }
+
+  .valueName {
+    grid-column: 2 / span 4;
+  }
+
+  .valueText {
+    grid-column: 6 / span 6;
+    max-width: none;
+  }
+
+  .initiativeText {
+    grid-column: 1 / span 4;
+  }
+
+  .initiativeImage {
+    grid-column: 6 / span 6;
+    aspect-ratio: 646 / 656;
+  }
+
+  .videoFrame {
+    grid-column: 3 / span 8;
+  }
+
+  .milestone {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: 1.4rem 1.6rem;
+  }
+
+  .year {
+    grid-column: 1 / span 2;
+  }
+
+  .milestoneText {
+    grid-column: 6 / span 6;
+  }
+}

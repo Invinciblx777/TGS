@@ -1,0 +1,88 @@
+.list {
+  border-top: 1px solid var(--rule);
+}
+
+.list > li {
+  border-bottom: 1px solid var(--rule);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  column-gap: 0.75rem;
+  align-items: baseline;
+  padding-block: 1.1rem;
+}
+
+.number {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: var(--fs-body);
+  font-weight: var(--weight-regular);
+  text-wrap: balance;
+}
+
+.summary {
+  grid-column: 2 / 3;
+  margin-top: 0.5rem;
+  max-width: 34rem;
+  color: var(--color-ink-soft);
+}
+
+.arrow {
+  grid-column: 3;
+  grid-row: 1;
+  transition: transform var(--dur-base) var(--ease-out-expo);
+}
+
+.row:hover .title {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--color-line);
+}
+
+.row:hover .arrow {
+  transform: translateX(0.3em);
+}
+
+.list[data-variant="index"] .row {
+  padding-block: 1.4rem 1.6rem;
+}
+
+.list[data-variant="index"] .title {
+  font-size: var(--fs-h3);
+}
+
+/* Desktop index: number, name, summary and arrow across the 12-column grid. */
+@media (min-width: 1024px) {
+  .list[data-variant="index"] .row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-block: 1.75rem;
+  }
+
+  .list[data-variant="index"] .number {
+    grid-column: 1;
+  }
+
+  .list[data-variant="index"] .title {
+    grid-column: 2 / span 4;
+  }
+
+  .list[data-variant="index"] .summary {
+    grid-column: 6 / span 6;
+    grid-row: 1;
+    margin-top: 0;
+    max-width: none;
+  }
+
+  .list[data-variant="index"] .arrow {
+    grid-column: 12;
+    justify-self: end;
+  }
+}

@@ -1,0 +1,48 @@
+/*
+ * Reference expertise page (1425px): each topic opens with the section
+ * intro grid; a single photograph sits in columns 6–11 at 646×656
+ * (phones 361×475).
+ */
+.index {
+  margin-top: 1.5rem;
+}
+
+.topic {
+  padding-top: var(--section-space);
+}
+
+.statement {
+  text-wrap: pretty;
+}
+
+.figureRow {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.figure {
+  grid-column: 1 / -1;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 361 / 475;
+  object-fit: cover;
+}
+
+.ctaGap {
+  height: var(--section-space);
+}
+
+@media (min-width: 768px) {
+  .image {
+    aspect-ratio: 646 / 656;
+  }
+}
+
+@media (min-width: 1024px) {
+  .figure {
+    grid-column: 6 / span 6;
+  }
+}

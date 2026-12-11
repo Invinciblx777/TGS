@@ -1,0 +1,32 @@
+.cta {
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--rule);
+  row-gap: 1.5rem;
+}
+
+.title,
+.body {
+  grid-column: 1 / -1;
+}
+
+.title {
+  text-wrap: balance;
+}
+
+.body {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  max-width: 32rem;
+}
+
+@media (min-width: 1024px) {
+  .title {
+    grid-column: 1 / span 5;
+  }
+
+  .body {
+    grid-column: 6 / span 6;
+    max-width: none;
+  }
+}

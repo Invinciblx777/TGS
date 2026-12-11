@@ -1,0 +1,12 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--section-space);
+  background: var(--bg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}

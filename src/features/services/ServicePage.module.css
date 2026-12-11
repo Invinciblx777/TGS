@@ -1,0 +1,142 @@
+/*
+ * Service pages. Proportions from the reference expertise page (1425px):
+ * lead photograph 1336×648 inset one gutter; single photograph 646×656 in
+ * columns 6–11; phones 361×475.
+ */
+.full {
+  grid-column: 1 / -1;
+}
+
+.indexList {
+  padding-top: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-bottom: var(--section-space);
+}
+
+.section {
+  padding-top: var(--section-space);
+}
+
+.heroRow {
+  margin-top: clamp(3rem, 2rem + 4vw, 6.5rem);
+}
+
+.hero {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 361 / 475;
+  background: var(--color-surface);
+}
+
+.hero img {
+  object-fit: cover;
+}
+
+.statementRow {
+  padding-top: clamp(3rem, 2rem + 5vw, 7.5rem);
+}
+
+.statement {
+  grid-column: 1 / -1;
+}
+
+.statement p {
+  text-wrap: pretty;
+}
+
+.areas {
+  border-top: 1px solid var(--rule);
+}
+
+.areas > li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.areaTitle {
+  font: inherit;
+  font-size: var(--fs-body);
+}
+
+.areas > li > p {
+  color: var(--color-ink-soft);
+}
+
+.areaItems {
+  display: grid;
+  gap: 0.2rem;
+  font-size: var(--fs-small);
+}
+
+.areaItems li::before {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-right: 0.6em;
+  vertical-align: 0.15em;
+  background: var(--color-line);
+}
+
+.figureRow {
+  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+
+.figure {
+  grid-column: 1 / -1;
+}
+
+.figureImage {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 361 / 475;
+  object-fit: cover;
+}
+
+.related {
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.others {
+  padding-bottom: var(--section-space);
+  row-gap: 1.25rem;
+}
+
+.othersTitle,
+.othersList {
+  grid-column: 1 / -1;
+}
+
+.othersTitle {
+  font-size: var(--fs-small);
+  color: var(--color-ink-soft);
+}
+
+@media (min-width: 768px) {
+  .hero {
+    aspect-ratio: 1336 / 648;
+  }
+
+  .figureImage {
+    aspect-ratio: 646 / 656;
+  }
+}
+
+@media (min-width: 1024px) {
+  .statement {
+    grid-column: 1 / span 8;
+  }
+
+  .figure {
+    grid-column: 6 / span 6;
+  }
+
+  .othersTitle {
+    grid-column: 1 / span 4;
+  }
+
+  .othersList {
+    grid-column: 6 / span 6;
+  }
+}
