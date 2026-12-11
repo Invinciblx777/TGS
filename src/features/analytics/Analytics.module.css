@@ -1,0 +1,97 @@
+/* Consent prompt: fixed above the page foot, never covering the whole page. */
+.panel {
+  position: fixed;
+  z-index: 110;
+  right: var(--gutter);
+  bottom: calc(var(--test-notice-space, 0px) + var(--gutter));
+  left: var(--gutter);
+  display: grid;
+  gap: 1rem;
+  max-width: 34rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border: 1px solid var(--rule);
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  animation: consent-in var(--dur-base) var(--ease-out-expo) both;
+}
+
+.panel:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.title {
+  font: inherit;
+  font-weight: var(--weight-display);
+}
+
+.body {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.body a {
+  border-bottom: 1px solid currentColor;
+}
+
+.current {
+  color: var(--color-line);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Both choices look the same: refusing is as easy as allowing. */
+.button {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid currentColor;
+  transition:
+    background-color var(--dur-fast) var(--ease-standard),
+    color var(--dur-fast) var(--ease-standard);
+}
+
+.button:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.close {
+  min-height: 2.75rem;
+  padding: 0.6rem 0.25rem;
+  margin-left: auto;
+  border-bottom: 1px solid transparent;
+}
+
+.close:hover {
+  border-bottom-color: currentColor;
+}
+
+.controls {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .panel {
+    left: auto;
+    width: 30rem;
+  }
+}
